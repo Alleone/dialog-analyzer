@@ -1,4 +1,4 @@
-import { Switch, Route, Router as WouterRouter, useLocation } from "wouter";
+import { Switch, Route, Router as WouterRouter, Redirect } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -17,15 +17,13 @@ const queryClient = new QueryClient();
 
 function ProtectedRoute({ component: Component }: { component: React.ElementType }) {
   const { token, isLoading } = useAuth();
-  const [, setLocation] = useLocation();
 
   if (isLoading) {
     return <div className="min-h-screen flex items-center justify-center bg-gray-50">Загрузка...</div>;
   }
 
   if (!token) {
-    setLocation("/login");
-    return null;
+    return <Redirect to="/login" />;
   }
 
   return <Component />;

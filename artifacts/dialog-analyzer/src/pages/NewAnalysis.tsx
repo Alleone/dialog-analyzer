@@ -128,7 +128,7 @@ export default function NewAnalysis() {
                 <div className="space-y-4">
                   <div className="flex items-center gap-2">
                     <MessageSquareText className="h-5 w-5 text-gray-500" />
-                    <FormLabel className="text-base font-medium text-gray-900">Текст диалога</FormLabel>
+                    <span className="text-base font-medium text-gray-900">Текст диалога</span>
                   </div>
                   <FormField
                     control={form.control}
@@ -160,7 +160,7 @@ export default function NewAnalysis() {
                 <div className="space-y-4">
                   <div className="flex items-center gap-2">
                     <FileAudio className="h-5 w-5 text-gray-500" />
-                    <FormLabel className="text-base font-medium text-gray-900">Аудиозапись</FormLabel>
+                    <span className="text-base font-medium text-gray-900">Аудиозапись</span>
                   </div>
                   <div className="flex flex-col items-center justify-center border-2 border-dashed border-gray-200 rounded-xl p-8 bg-gray-50/50 hover:bg-gray-50 transition-colors">
                     <UploadCloud className="h-10 w-10 text-gray-400 mb-4" />
