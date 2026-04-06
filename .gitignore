@@ -47,3 +47,23 @@ Thumbs.db
 # Replit
 .cache/
 .local/
+.replit
+replit.nix
+.upm/
+.config/
+
+# Environment secrets
+.env
+.env.local
+.env.*.local
+
+# Uploads (local dev assets)
+uploads/
+attached_assets/
+
+# Generated codegen files (regenerated on setup)
+lib/api-client-react/src/generated/
+lib/api-zod/src/generated/
+
+# Logs
+*.log
