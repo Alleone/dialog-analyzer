@@ -1,10 +1,9 @@
 import { createContext, useContext, useEffect, useState, ReactNode } from "react";
 import { useLocation } from "wouter";
-import { User } from "@workspace/api-client-react";
+import { User, getMe } from "@workspace/api-client-react";
 import { getToken, setToken as setLocalToken, clearToken } from "@/lib/auth";
 import { setAuthTokenGetter } from "@workspace/api-client-react";
 
-// Initialize the token getter for the API client
 setAuthTokenGetter(() => getToken());
 
 interface AuthContextType {
@@ -29,15 +28,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (storedToken) {
         setTokenState(storedToken);
         try {
-          // If we had an API call to get me, we would do it here. 
-          // For now, we rely on the component that fetches user info.
-          // Or we can just let useGetMe handle the user data fetching 
-          // in the App root or Dashboard, and just store the token here.
-          // But the context says to store the user. We will store it on login.
-          // If we refresh, user is null until useGetMe fetches it.
-        } catch (error) {
+          const me = await getMe();
+          setUser(me);
+        } catch {
           clearToken();
           setTokenState(null);
+          setUser(null);
         }
       }
       setIsLoading(false);

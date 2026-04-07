@@ -1,6 +1,6 @@
 import { Router, type IRouter } from "express";
 import { db, analysisSessionsTable, analysisResultsTable } from "@workspace/db";
-import { eq, and, desc, avg, count } from "drizzle-orm";
+import { eq, and, desc, inArray } from "drizzle-orm";
 import { authMiddleware } from "../lib/auth.js";
 import { analyzerService } from "../services/analyzer/index.js";
 import { CreateAnalysisBody, GetAnalysisParams, RunMockAnalysisParams } from "@workspace/api-zod";
@@ -28,18 +28,10 @@ router.get("/analyses/stats", authMiddleware, async (req, res): Promise<void> =>
   let tensionBreakdown = { tense: 0, neutral: 0, deescalating: 0 };
 
   if (completedIds.length > 0) {
-    const results = await db
+    const myResults = await db
       .select()
       .from(analysisResultsTable)
-      .where(
-        eq(
-          analysisResultsTable.sessionId,
-          completedIds[0],
-        ),
-      );
-
-    const allResults = await db.select().from(analysisResultsTable);
-    const myResults = allResults.filter((r) => completedIds.includes(r.sessionId));
+      .where(inArray(analysisResultsTable.sessionId, completedIds));
 
     if (myResults.length > 0) {
       const sum = myResults.reduce((acc, r) => acc + r.constructivenessScore, 0);
