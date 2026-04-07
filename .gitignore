@@ -51,6 +51,8 @@ Thumbs.db
 replit.nix
 .upm/
 .config/
+.replit-artifact/
+.agents/
 
 # Environment secrets
 .env
